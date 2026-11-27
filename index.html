@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Di bán túi xách</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: #f5f7fa;
+      color: #222;
+    }
+    .wrap {
+      max-width: 1000px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+    header {
+      background: linear-gradient(135deg, #ffffff 0%, #eef6ff 100%);
+      padding: 26px 20px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      margin-bottom: 24px;
+      border: 1px solid #e1ecf7;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      color: #1a2b49;
+    }
+    header p.tagline {
+      margin: 0 0 14px;
+      color: #55657d;
+      font-size: 15px;
+    }
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid #d5e3f2;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      color: #1a2b49;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .contact-pill:hover {
+      background: #0068ff;
+      color: #fff;
+      border-color: #0068ff;
+    }
+
+    /* Lưới 4 sản phẩm */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid #edf0f5;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.1);
+    }
+    .card-placeholder {
+      height: 180px;
+      background: linear-gradient(135deg, #e8f1fc 0%, #f3e8ff 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #475569;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 16px;
+      text-align: center;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .card-placeholder span.tag {
+      background: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #0068ff;
+      margin-bottom: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .card-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      line-height: 1.4;
+      color: #1a2b49;
+    }
+    .card-summary {
+      font-size: 13.5px;
+      color: #5c6b80;
+      margin: 0 0 12px;
+      line-height: 1.45;
+      flex: 1;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid #f0f2f5;
+    }
+    .card-price {
+      color: #d92d20;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .card-hint {
+      font-size: 13px;
+      color: #0068ff;
+      font-weight: 600;
+    }
+
+    /* Cửa sổ xem thông tin chi tiết khi bấm vào sản phẩm */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 700px;
+      border-radius: 16px;
+      padding: 22px;
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .close-btn {
+      position: sticky;
+      top: 0;
+      float: right;
+      border: none;
+      background: #eef1f6;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .modal-info h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: #1a2b49;
+      line-height: 1.35;
+      padding-right: 40px;
+    }
+    .modal-info .price {
+      color: #d92d20;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .detail-block {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      border: 1px solid #e8eef5;
+    }
+    .detail-block h4 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      color: #1a2b49;
+    }
+    .detail-block ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #445266;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .detail-block li { margin-bottom: 4px; }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn-zalo {
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+      background: #0068ff;
+      color: #fff;
+      text-decoration: none;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .btn-call {
+      text-align: center;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      color: #64748b;
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Di bán túi xách</h1>
+      <p class="tagline">Túi xách, ví mini &amp; phụ kiện phong cách Hàn Quốc - Y2K</p>
+      <div class="contact-bar">
+        <a class="contact-pill" href="https://zalo.me/0343031397" target="_blank">Zalo: 0343031397</a>
+        <a class="contact-pill" href="tel:0343031397">SĐT: 0343031397</a>
+        <a class="contact-pill" href="mailto:vynguyen432488@gmail.com">vynguyen432488@gmail.com</a>
+      </div>
+    </header>
+
+    <div class="grid" id="productGrid"></div>
+
+    <footer>
+      <strong>Di bán túi xách</strong> &bull; SĐT/Zalo: 0343031397 &bull; Email: vynguyen432488@gmail.com
+    </footer>
+  </div>
+
+  <!-- Cửa sổ xem chi tiết sản phẩm -->
+  <div class="modal" id="productModal" onclick="handleBackdropClick(event)">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal()" aria-label="Đóng">&times;</button>
+      <div class="modal-info">
+        <h2 id="modalTitle"></h2>
+        <div class="price" id="modalPrice"></div>
+
+        <div class="detail-block">
+          <h4>1. Thông tin sản phẩm</h4>
+          <ul id="modalSpecs"></ul>
+        </div>
+
+        <div class="detail-block">
+          <h4>2. Ưu điểm nổi bật</h4>
+          <ul id="modalHighlights"></ul>
+        </div>
+
+        <div class="detail-block">
+          <h4>3. Hướng dẫn bảo quản</h4>
+          <ul id="modalCare"></ul>
+        </div>
+
+        <div class="action-row">
+          <a class="btn-zalo" id="modalZalo" href="#" target="_blank">Nhắn Zalo đặt hàng ngay</a>
+          <a class="btn-call" href="tel:0343031397">Gọi trực tiếp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ZALO_PHONE = "0343031397";
+
+    const products = [
+      {
+        tag: "Sản phẩm 01",
+        name: "Ví Mini Phong Cách Hàn Quốc Chấm Bi Đựng Tiền, Thẻ & Đồ Cá Nhân",
+        price: "Liên hệ báo giá",
+        summary: "Kích thước 13x2x7 cm • Trắng chấm bi đen phối xanh pastel • Nắp gập khóa núm tròn.",
+        specs: [
+          "Kích thước: 13 x 2 x 7 cm (dáng ví mini nhỏ gọn, gồm 1 ngăn chính).",
+          "Màu sắc & Họa tiết: Thân ví trắng chấm bi đen chần bông mềm mại, nắp xanh pastel dập nổi hình ngôi sao.",
+          "Khóa: Nắp gập kết hợp khóa núm tròn dễ đóng mở.",
+          "Xuất xứ: Trung Quốc (Không bảo hành)."
+        ],
+        highlights: [
+          "Nhỏ gọn, trọng lượng nhẹ, dễ mang theo khi đi học, đi chơi hoặc bỏ vào túi xách, balo.",
+          "Phong cách Hàn Quốc dễ thương, tối giản với tông trắng – xanh pastel.",
+          "Đựng vừa tiền mặt, thẻ ngân hàng, son môi, băng vệ sinh và vật dụng cá nhân mini."
+        ],
+        care: [
+          "Có thể giặt máy bằng nước lạnh (nên dùng túi giặt để hạn chế ma sát).",
+          "Không dùng chất tẩy rửa mạnh, phơi nơi thoáng mát tránh ánh nắng trực tiếp."
+        ]
+      },
+      {
+        tag: "Sản phẩm 02",
+        name: "Túi Đeo Chéo Nữ Chấm Bi Phong Cách Y2K",
+        price: "Liên hệ báo giá",
+        summary: "Kích thước 30x9x29 cm • Vải Nylon / vải dù nhẹ • Màu xám • Tặng kèm 2 sticker.",
+        specs: [
+          "Chất liệu: Vải Nylon, vải dù nhẹ và mềm mại.",
+          "Kích thước: 30 x 9 x 29 cm (dài x rộng x cao).",
+          "Màu sắc: Xám họa tiết chấm bi trẻ trung.",
+          "Kiểu dáng: Dáng đám mây/bánh gối, dùng linh hoạt 3 kiểu (xách tay, đeo vai, đeo chéo).",
+          "Phụ kiện đi kèm: Tặng kèm 2 sticker xinh xắn."
+        ],
+        highlights: [
+          "Họa tiết chấm bi kết hợp dáng túi mềm mại chuẩn phong cách Y2K hiện đại, dễ phối đồ.",
+          "Dây túi điều chỉnh tăng giảm độ dài linh hoạt.",
+          "Không gian rộng rãi đựng vừa điện thoại, ví tiền, mỹ phẩm, tai nghe..."
+        ],
+        care: [
+          "Tránh tiếp xúc vật sắc nhọn; dùng khăn mềm ẩm lau nhẹ khi túi bị bẩn.",
+          "Không dùng chất tẩy rửa mạnh, phơi nơi thoáng mát tránh nắng gắt."
+        ]
+      },
+      {
+        tag: "Sản phẩm 03",
+        name: "Charm Túi Xách Ngôi Sao Chấm Bi Phong Cách Y2K Dễ Thương",
+        price: "Liên hệ báo giá",
+        summary: "Móc khóa ngôi sao vải chấm bi đen trắng phối nơ xanh pastel & dây ruy băng ren.",
+        specs: [
+          "Thiết kế: Ngôi sao vải chấm bi đen trắng nổi bật kết hợp nơ xanh pastel, dây ruy băng caro và ren trắng.",
+          "Móc treo: Móc kim loại chắc chắn, tiện lợi tháo lắp.",
+          "Phong cách: Y2K ngọt ngào, tinh nghịch và độc đáo."
+        ],
+        highlights: [
+          "Trang trí túi xách, balo, ví tiền và chùm chìa khóa thêm phần cá tính.",
+          "Phối nhiều chi tiết tinh tế, dịu dàng.",
+          "Phù hợp làm món quà nhỏ xinh tặng bạn bè, người thân."
+        ],
+        care: [
+          "Bảo quản nơi khô ráo, hạn chế ngâm nước lâu hoặc kéo giật mạnh phần ren trang trí."
+        ]
+      },
+      {
+        tag: "Sản phẩm 04",
+        name: "Ví Mini Chần Bông Hoạ Tiết Thỏ Hồng & Gấu Nâu Dễ Thương",
+        price: "Liên hệ báo giá",
+        summary: "Vải cotton chần bông êm ái • 2 ngăn khóa kéo riêng biệt • Kèm móc khóa kim loại bạc.",
+        specs: [
+          "Chất liệu: Vải cotton chần bông mềm mại, có lớp bông nhẹ tạo độ phồng.",
+          "Màu sắc: Phối màu tươi sáng in hình thỏ hồng và gấu nâu.",
+          "Cấu tạo: 2 ngăn chính riêng biệt có khóa kéo tiện lợi.",
+          "Phụ kiện: Móc khóa kim loại màu bạc để treo chìa khóa hoặc móc vào balo, túi xách.",
+          "Lưu ý: Dòng ví mini KHÔNG ĐỰNG VỪA ĐIỆN THOẠI (sai số đo thủ công 1–2 cm)."
+        ],
+        highlights: [
+          "2 ngăn khóa kéo giúp phân loại gọn gàng tiền mặt, thẻ, son môi, tai nghe, kẹp tóc, gương mini.",
+          "Móc khóa bạc chắc chắn vừa tiện cầm tay vừa làm phụ kiện trang trí.",
+          "Phong cách Hàn Quốc – Nhật Bản ngọt ngào, thích hợp làm quà tặng."
+        ],
+        care: [
+          "Có thể giặt máy bằng nước lạnh (nên dùng túi giặt để bảo vệ móc khóa).",
+          "Không dùng chất tẩy rửa mạnh, phơi nơi thoáng mát tránh nắng gắt."
+        ]
+      }
+    ];
+
+    function renderGrid() {
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = products.map((p, idx) => `
+        <div class="card" onclick="openModal(${idx})">
+          <div class="card-placeholder">
+            <span class="tag">${p.tag}</span>
+            <span>Bấm để xem thông tin chi tiết</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${p.name}</h3>
+            <p class="card-summary">${p.summary}</p>
+            <div class="card-footer">
+              <span class="card-price">${p.price}</span>
+              <span class="card-hint">Xem chi tiết &rarr;</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openModal(idx) {
+      const p = products[idx];
+      document.getElementById("modalTitle").textContent = p.name;
+      document.getElementById("modalPrice").textContent = p.price;
+      document.getElementById("modalSpecs").innerHTML = p.specs.map(i => `<li>${i}</li>`).join("");
+      document.getElementById("modalHighlights").innerHTML = p.highlights.map(i => `<li>${i}</li>`).join("");
+      document.getElementById("modalCare").innerHTML = p.care.map(i => `<li>${i}</li>`).join("");
+
+      const msg = encodeURIComponent(`Xin chào Di bán túi xách, tôi muốn hỏi mua: ${p.name}`);
+      document.getElementById("modalZalo").href = `https://zalo.me/${ZALO_PHONE}?text=${msg}`;
+
+      document.getElementById("productModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("productModal").classList.remove("open");
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === "productModal") closeModal();
+    }
+
+    renderGrid();
+  </script>
+</body>
+</html>
