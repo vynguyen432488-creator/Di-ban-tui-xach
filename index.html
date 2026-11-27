@@ -143,28 +143,30 @@
       transform: translateY(-4px);
       box-shadow: 0 10px 24px rgba(20, 33, 61, 0.11);
     }
-    .card-placeholder {
-      height: 175px;
-      background: linear-gradient(135deg, #fce7ef 0%, #f9f3e8 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #4f4348;
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 16px;
-      text-align: center;
-      border-bottom: 1px dashed #e2c5cf;
+    .card-thumb-wrap {
+      position: relative;
+      height: 220px;
+      background: #fdf4f7;
+      border-bottom: 1px solid #f2dfe5;
+      overflow: hidden;
     }
-    .card-placeholder span.tag {
-      background: #fff;
-      padding: 4px 13px;
+    .card-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-thumb-wrap span.tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 4px 12px;
       border-radius: 999px;
       font-size: 12px;
+      font-weight: 700;
       color: #14213d;
-      margin-bottom: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
     .card-body {
       padding: 16px 18px;
@@ -290,7 +292,43 @@
       border-radius: 50%;
       font-size: 22px;
       cursor: pointer;
+      z-index: 5;
     }
+
+    /* Gallery ảnh trong modal */
+    .modal-gallery {
+      margin-bottom: 16px;
+    }
+    .modal-main-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #fdf6f8;
+      border: 1px solid #f2dfe5;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .modal-thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .modal-thumbs img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+      background: #fdf6f8;
+    }
+    .modal-thumbs img.active {
+      border-color: #14213d;
+    }
+
     .modal-info h2 {
       margin: 0 0 6px;
       font-size: 20px;
@@ -429,7 +467,7 @@
 
     <div class="section-heading">
       <h2>Danh Mục Sản Phẩm</h2>
-      <p>Bấm vào từng sản phẩm để xem đầy đủ thông tin chi tiết &amp; quét mã QR đặt hàng</p>
+      <p>Bấm vào từng sản phẩm để xem đủ bộ ảnh, thông tin chi tiết &amp; quét mã QR đặt hàng</p>
     </div>
 
     <div class="grid" id="productGrid"></div>
@@ -437,7 +475,7 @@
     <!-- Khu vực mã QR Zalo ở cuối trang (tải file qr-zalo.png lên cùng thư mục) -->
     <div class="qr-section" id="qrSection">
       <div class="qr-card">
-        <img src="qr-zalo.png" alt="Mã QR Zalo 0343031397" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://zalo.me/0343031397'" />
+        <img src="./qr-zalo.png" alt="Mã QR Zalo 0343031397" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://zalo.me/0343031397'" />
         <span>Zalo: 0343031397</span>
       </div>
       <div class="qr-text">
@@ -457,6 +495,11 @@
     <div class="modal-box">
       <button class="close-btn" onclick="closeModal()" aria-label="Đóng">&times;</button>
       <div class="modal-info">
+        <div class="modal-gallery">
+          <img class="modal-main-img" id="modalMainImg" src="" alt="" />
+          <div class="modal-thumbs" id="modalThumbs"></div>
+        </div>
+
         <h2 id="modalTitle"></h2>
         <div class="price" id="modalPrice"></div>
 
@@ -481,7 +524,7 @@
             <a class="btn-call" href="tel:0343031397">Gọi ngay</a>
           </div>
           <div class="modal-qr">
-            <img src="qr-zalo.png" alt="QR Zalo" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://zalo.me/0343031397'" />
+            <img src="./qr-zalo.png" alt="QR Zalo" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://zalo.me/0343031397'" />
             <span>Quét QR kết nối Zalo</span>
           </div>
         </div>
@@ -498,6 +541,10 @@
         name: "Túi Tote Nữ Phong Cách Hàn Quốc Quai Xách Chắc Chắn Đựng Đồ Đi Chơi Hằng Ngày",
         price: "Liên hệ báo giá",
         summary: "Kích thước 35x9x26 cm • Vải Bubble Crepe pha cotton & polyester • Trắng phối sọc xanh pastel.",
+        images: [
+          "./sp1-1.jpg", "./sp1-2.jpg", "./sp1-3.jpg", "./sp1-4.jpg",
+          "./sp1-5.jpg", "./sp1-6.jpg", "./sp1-7.jpg"
+        ],
         specs: [
           "Chất liệu: Vải Bubble Crepe pha cotton và polyester cao cấp.",
           "Kích thước: 35 x 9 x 26 cm (ngang x đáy x cao).",
@@ -519,6 +566,10 @@
         name: "Ví Mini Chần Bông Hoạ Tiết Dễ Thương (Thỏ Hồng & Gấu Nâu)",
         price: "Liên hệ báo giá",
         summary: "Vải cotton chần bông êm ái • 2 ngăn khóa kéo riêng biệt • Kèm móc khóa kim loại bạc.",
+        images: [
+          "./sp2-1.jpg", "./sp2-2.jpg", "./sp2-3.jpg", "./sp2-4.jpg",
+          "./sp2-5.jpg", "./sp2-6.jpg", "./sp2-7.jpg"
+        ],
         specs: [
           "Tên sản phẩm: Ví mini nữ chần bông họa tiết thỏ và gấu.",
           "Chất liệu: Vải cotton chần bông mềm mại, có lớp bông nhẹ tạo độ phồng.",
@@ -543,6 +594,10 @@
         name: "Charm Túi Xách Ngôi Sao Chấm Bi Phong Cách Y2K Dễ Thương",
         price: "Liên hệ báo giá",
         summary: "Ngôi sao vải chấm bi đen trắng phối nơ xanh pastel, ruy băng caro & ren trắng.",
+        images: [
+          "./sp3-1.jpg", "./sp3-2.jpg", "./sp3-3.jpg", "./sp3-4.jpg",
+          "./sp3-5.jpg", "./sp3-6.jpg", "./sp3-7.jpg", "./sp3-8.jpg", "./sp3-9.jpg"
+        ],
         specs: [
           "Thiết kế: Ngôi sao vải chấm bi đen trắng nổi bật phối nơ xanh pastel, dây ruy băng caro và ren trắng tinh tế.",
           "Móc treo: Móc kim loại chắc chắn, tiện lợi khi sử dụng.",
@@ -562,6 +617,10 @@
         name: "Ví Mini Phong Cách Hàn Quốc Chấm Bi Đựng Tiền Đựng Thẻ Và Đồ Cá Nhân",
         price: "Liên hệ báo giá",
         summary: "Kích thước 13x2x7 cm • Trắng chấm bi đen phối xanh pastel • Nắp gập khóa núm tròn.",
+        images: [
+          "./sp4-1.jpg", "./sp4-2.jpg", "./sp4-3.jpg", "./sp4-4.jpg",
+          "./sp4-5.jpg", "./sp4-6.jpg", "./sp4-7.jpg", "./sp4-8.jpg", "./sp4-9.jpg"
+        ],
         specs: [
           "Kích thước: 13 x 2 x 7 cm (dáng ví mini nhỏ gọn, 1 ngăn chính tiện lợi).",
           "Màu sắc: Trắng chấm bi đen phối xanh pastel.",
@@ -584,6 +643,10 @@
         name: "Túi Đeo Chéo Nữ Chấm Bi Phong Cách Y2K",
         price: "Liên hệ báo giá",
         summary: "Kích thước 30x9x29 cm • Vải Nylon, vải dù nhẹ • Màu xám • Tặng kèm 2 sticker.",
+        images: [
+          "./sp5-1.jpg", "./sp5-2.jpg", "./sp5-3.jpg", "./sp5-4.jpg",
+          "./sp5-5.jpg", "./sp5-6.jpg", "./sp5-7.jpg"
+        ],
         specs: [
           "Chất liệu: Vải Nylon, vải dù nhẹ và tiện dụng.",
           "Kích thước: 30 x 9 x 29 cm (dài x rộng x cao).",
@@ -607,26 +670,42 @@
       const grid = document.getElementById("productGrid");
       grid.innerHTML = products.map((p, idx) => `
         <div class="card" onclick="openModal(${idx})">
-          <div class="card-placeholder">
+          <div class="card-thumb-wrap">
+            <img src="${p.images[0]}" alt="${p.name}" loading="lazy" />
             <span class="tag">${p.tag}</span>
-            <span>Bấm để xem thông tin chi tiết</span>
           </div>
           <div class="card-body">
             <h3 class="card-title">${p.name}</h3>
             <p class="card-summary">${p.summary}</p>
             <div class="card-footer">
               <span class="card-price">${p.price}</span>
-              <span class="card-hint">Xem chi tiết &rarr;</span>
+              <span class="card-hint">Xem ${p.images.length} ảnh &amp; chi tiết &rarr;</span>
             </div>
           </div>
         </div>
       `).join("");
     }
 
+    function selectModalImage(src, thumbEl) {
+      document.getElementById("modalMainImg").src = src;
+      document.querySelectorAll("#modalThumbs img").forEach(img => img.classList.remove("active"));
+      if (thumbEl) thumbEl.classList.add("active");
+    }
+
     function openModal(idx) {
       const p = products[idx];
       document.getElementById("modalTitle").textContent = p.name;
       document.getElementById("modalPrice").textContent = p.price;
+
+      const mainImg = document.getElementById("modalMainImg");
+      mainImg.src = p.images[0];
+      mainImg.alt = p.name;
+
+      const thumbsWrap = document.getElementById("modalThumbs");
+      thumbsWrap.innerHTML = p.images.map((src, i) => `
+        <img src="${src}" alt="${p.tag} - Ảnh ${i + 1}" class="${i === 0 ? "active" : ""}" onclick="selectModalImage('${src}', this)" />
+      `).join("");
+
       document.getElementById("modalSpecs").innerHTML = p.specs.map(i => `<li>${i}</li>`).join("");
       document.getElementById("modalHighlights").innerHTML = p.highlights.map(i => `<li>${i}</li>`).join("");
       document.getElementById("modalCare").innerHTML = p.care.map(i => `<li>${i}</li>`).join("");
