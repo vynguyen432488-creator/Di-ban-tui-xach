@@ -292,24 +292,60 @@
       border-radius: 50%;
       font-size: 22px;
       cursor: pointer;
-      z-index: 5;
+      z-index: 10;
     }
 
-    /* Gallery ảnh trong modal */
+    /* Khung ảnh chính + mũi tên 2 bên trong modal */
     .modal-gallery {
       margin-bottom: 16px;
+    }
+    .modal-stage {
+      position: relative;
+      background: #fdf4f7;
+      border: 1px solid #f2dfe5;
+      border-radius: 14px;
+      padding: 10px 46px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
     }
     .modal-main-img {
       width: 100%;
       max-height: 360px;
       object-fit: contain;
-      border-radius: 12px;
-      background: #fdf6f8;
-      border: 1px solid #f2dfe5;
+      border-radius: 10px;
       display: block;
-      margin-bottom: 10px;
       cursor: zoom-in;
     }
+    .modal-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border: 1px solid #eccfd9;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      color: #14213d;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(20, 33, 61, 0.12);
+      transition: background 0.15s, transform 0.15s;
+    }
+    .modal-arrow:hover {
+      background: #14213d;
+      color: #fff;
+      border-color: #14213d;
+    }
+    .modal-prev { left: 8px; }
+    .modal-next { right: 8px; }
+
     .modal-thumbs {
       display: flex;
       gap: 8px;
@@ -404,6 +440,14 @@
       z-index: 2010;
     }
     @media (max-width: 640px) {
+      .modal-stage {
+        padding: 8px 40px;
+      }
+      .modal-arrow {
+        width: 32px;
+        height: 32px;
+        font-size: 20px;
+      }
       .zoom-arrow {
         width: 40px;
         height: 40px;
@@ -580,7 +624,11 @@
       <button class="close-btn" onclick="closeModal()" aria-label="Đóng">&times;</button>
       <div class="modal-info">
         <div class="modal-gallery">
-          <img class="modal-main-img" id="modalMainImg" src="" alt="" onclick="openZoom(currentPhotoIndex)" />
+          <div class="modal-stage">
+            <button type="button" class="modal-arrow modal-prev" onclick="event.stopPropagation(); stepModalImage(-1);" aria-label="Ảnh trước">&#8249;</button>
+            <img class="modal-main-img" id="modalMainImg" src="" alt="" onclick="openZoom(currentPhotoIndex)" />
+            <button type="button" class="modal-arrow modal-next" onclick="event.stopPropagation(); stepModalImage(1);" aria-label="Ảnh tiếp theo">&#8250;</button>
+          </div>
           <div class="modal-thumbs" id="modalThumbs"></div>
         </div>
 
@@ -797,6 +845,12 @@
       }
     }
 
+    function stepModalImage(delta) {
+      const imgs = products[currentProductIndex].images;
+      currentPhotoIndex = (currentPhotoIndex + delta + imgs.length) % imgs.length;
+      selectModalImage(currentPhotoIndex);
+    }
+
     function openModal(idx) {
       currentProductIndex = idx;
       currentPhotoIndex = 0;
@@ -861,13 +915,18 @@
 
     document.addEventListener("keydown", function (e) {
       const zoomOpen = document.getElementById("zoomOverlay").classList.contains("open");
-      if (!zoomOpen) {
-        if (e.key === "Escape") closeModal();
+      const modalOpen = document.getElementById("productModal").classList.contains("open");
+      if (zoomOpen) {
+        if (e.key === "ArrowRight") stepZoom(1);
+        else if (e.key === "ArrowLeft") stepZoom(-1);
+        else if (e.key === "Escape") closeZoom();
         return;
       }
-      if (e.key === "ArrowRight") stepZoom(1);
-      else if (e.key === "ArrowLeft") stepZoom(-1);
-      else if (e.key === "Escape") closeZoom();
+      if (modalOpen) {
+        if (e.key === "ArrowRight") stepModalImage(1);
+        else if (e.key === "ArrowLeft") stepModalImage(-1);
+        else if (e.key === "Escape") closeModal();
+      }
     });
 
     renderGrid();
