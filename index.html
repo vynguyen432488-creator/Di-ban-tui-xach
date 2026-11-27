@@ -9,58 +9,116 @@
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       margin: 0;
-      background: #f5f7fa;
-      color: #222;
+      background: #fdf8f9;
+      color: #2b2628;
     }
     .wrap {
-      max-width: 1000px;
-      margin: 24px auto;
-      padding: 0 16px 48px;
+      max-width: 1020px;
+      margin: 20px auto;
+      padding: 0 16px 52px;
     }
-    header {
-      background: linear-gradient(135deg, #ffffff 0%, #eef6ff 100%);
-      padding: 26px 20px;
-      border-radius: 16px;
+
+    /* Banner pastel hồng - kem giống hệt ảnh mẫu của bạn */
+    .hero-banner {
+      position: relative;
+      border-radius: 20px;
+      padding: 36px 28px 30px;
       text-align: center;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
-      margin-bottom: 24px;
-      border: 1px solid #e1ecf7;
+      background: linear-gradient(125deg, #f9d8e6 0%, #fcf4e3 50%, #f9dce7 100%);
+      box-shadow: 0 8px 24px rgba(180, 130, 145, 0.16);
+      margin-bottom: 26px;
+      border: 1px solid #f2d5de;
+      overflow: hidden;
     }
-    header h1 {
-      margin: 0 0 8px;
-      font-size: 28px;
-      color: #1a2b49;
+    .hero-banner h1 {
+      margin: 0 0 10px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 42px;
+      font-weight: 800;
+      color: #14213d;
+      letter-spacing: 0.4px;
+      position: relative;
+      z-index: 2;
     }
-    header p.tagline {
-      margin: 0 0 14px;
-      color: #55657d;
-      font-size: 15px;
+    .hero-banner p.tagline {
+      margin: 0 auto 22px;
+      max-width: 560px;
+      font-size: 20px;
+      line-height: 1.45;
+      color: #3d3538;
+      position: relative;
+      z-index: 2;
     }
-    .contact-bar {
+    .contact-pills {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
     }
-    .contact-pill {
+    .pill-btn {
       display: inline-flex;
       align-items: center;
-      background: #fff;
-      border: 1px solid #d5e3f2;
-      padding: 7px 14px;
+      gap: 7px;
+      padding: 9px 18px;
       border-radius: 999px;
-      font-size: 13.5px;
-      color: #1a2b49;
+      border: 1.5px solid #9e8a90;
+      background: rgba(255, 255, 255, 0.55);
+      color: #2b2628;
       text-decoration: none;
+      font-size: 14px;
       font-weight: 600;
+      transition: all 0.2s;
     }
-    .contact-pill:hover {
-      background: #0068ff;
+    .pill-btn:hover {
+      background: #14213d;
       color: #fff;
-      border-color: #0068ff;
+      border-color: #14213d;
+    }
+    .bag-deco {
+      position: absolute;
+      width: 110px;
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    .bag-left {
+      left: 24px;
+      bottom: 22px;
+    }
+    .bag-right {
+      right: 24px;
+      top: 24px;
+    }
+    .sparkle {
+      position: absolute;
+      color: #9e7b84;
+      font-size: 20px;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    @media (max-width: 720px) {
+      .hero-banner h1 { font-size: 32px; }
+      .hero-banner p.tagline { font-size: 16.5px; }
+      .bag-deco { width: 68px; opacity: 0.35; }
     }
 
     /* Lưới 4 sản phẩm */
+    .section-heading {
+      text-align: center;
+      margin: 8px 0 20px;
+    }
+    .section-heading h2 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      color: #14213d;
+    }
+    .section-heading p {
+      margin: 0;
+      font-size: 14px;
+      color: #6d6166;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -72,41 +130,41 @@
 
     .card {
       background: #fff;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+      box-shadow: 0 4px 14px rgba(20, 33, 61, 0.06);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       transition: transform 0.2s, box-shadow 0.2s;
-      border: 1px solid #edf0f5;
+      border: 1px solid #f2dfe5;
     }
     .card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 8px 22px rgba(0,0,0,0.1);
+      box-shadow: 0 10px 24px rgba(20, 33, 61, 0.11);
     }
     .card-placeholder {
-      height: 180px;
-      background: linear-gradient(135deg, #e8f1fc 0%, #f3e8ff 100%);
+      height: 175px;
+      background: linear-gradient(135deg, #fce7ef 0%, #f9f3e8 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #475569;
+      color: #4f4348;
       font-size: 13.5px;
       font-weight: 600;
       padding: 16px;
       text-align: center;
-      border-bottom: 1px dashed #cbd5e1;
+      border-bottom: 1px dashed #e2c5cf;
     }
     .card-placeholder span.tag {
       background: #fff;
-      padding: 4px 12px;
+      padding: 4px 13px;
       border-radius: 999px;
       font-size: 12px;
-      color: #0068ff;
+      color: #14213d;
       margin-bottom: 8px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
     }
     .card-body {
       padding: 16px 18px;
@@ -119,11 +177,11 @@
       font-weight: 700;
       margin: 0 0 8px;
       line-height: 1.4;
-      color: #1a2b49;
+      color: #14213d;
     }
     .card-summary {
       font-size: 13.5px;
-      color: #5c6b80;
+      color: #63585c;
       margin: 0 0 12px;
       line-height: 1.45;
       flex: 1;
@@ -133,25 +191,77 @@
       align-items: center;
       justify-content: space-between;
       padding-top: 10px;
-      border-top: 1px solid #f0f2f5;
+      border-top: 1px solid #f7eaee;
     }
     .card-price {
-      color: #d92d20;
+      color: #c92a42;
       font-weight: 700;
       font-size: 15px;
     }
     .card-hint {
       font-size: 13px;
-      color: #0068ff;
+      color: #14213d;
       font-weight: 600;
     }
 
-    /* Cửa sổ xem thông tin chi tiết khi bấm vào sản phẩm */
+    /* Khu vực mã QR Zalo ở cuối trang */
+    .qr-section {
+      margin-top: 32px;
+      background: linear-gradient(135deg, #fff5f8 0%, #fcf8f0 100%);
+      border: 1px solid #f0d6df;
+      border-radius: 18px;
+      padding: 24px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+    .qr-card {
+      background: #fff;
+      padding: 12px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+      border: 1px solid #eee;
+      text-align: center;
+    }
+    .qr-card img {
+      width: 175px;
+      height: 175px;
+      display: block;
+      object-fit: contain;
+    }
+    .qr-card span {
+      display: block;
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #14213d;
+    }
+    .qr-text {
+      max-width: 460px;
+    }
+    .qr-text h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: #14213d;
+    }
+    .qr-text p {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      color: #554b4f;
+      line-height: 1.55;
+    }
+    @media (max-width: 640px) {
+      .qr-section { text-align: center; }
+    }
+
+    /* Cửa sổ chi tiết sản phẩm */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(20, 33, 61, 0.72);
       z-index: 999;
       align-items: center;
       justify-content: center;
@@ -161,8 +271,8 @@
     .modal-box {
       background: #fff;
       width: 100%;
-      max-width: 700px;
-      border-radius: 16px;
+      max-width: 720px;
+      border-radius: 18px;
       padding: 22px;
       position: relative;
       max-height: 92vh;
@@ -173,7 +283,8 @@
       top: 0;
       float: right;
       border: none;
-      background: #eef1f6;
+      background: #f5e6eb;
+      color: #14213d;
       width: 36px;
       height: 36px;
       border-radius: 50%;
@@ -183,87 +294,158 @@
     .modal-info h2 {
       margin: 0 0 6px;
       font-size: 20px;
-      color: #1a2b49;
+      color: #14213d;
       line-height: 1.35;
       padding-right: 40px;
     }
     .modal-info .price {
-      color: #d92d20;
+      color: #c92a42;
       font-size: 17px;
       font-weight: 700;
       margin-bottom: 14px;
     }
     .detail-block {
-      background: #f8fafc;
-      border-radius: 10px;
+      background: #fdf8fa;
+      border-radius: 12px;
       padding: 12px 16px;
       margin-bottom: 12px;
-      border: 1px solid #e8eef5;
+      border: 1px solid #f2dfe5;
     }
     .detail-block h4 {
       margin: 0 0 8px;
       font-size: 14.5px;
-      color: #1a2b49;
+      color: #14213d;
     }
     .detail-block ul {
       margin: 0;
       padding-left: 18px;
-      color: #445266;
+      color: #4a4044;
       font-size: 14px;
       line-height: 1.55;
     }
     .detail-block li { margin-bottom: 4px; }
 
-    .action-row {
+    .modal-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #f2dfe5;
+    }
+    .modal-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 16px;
+      flex: 1;
     }
     .btn-zalo {
       flex: 1;
-      min-width: 200px;
+      min-width: 180px;
       text-align: center;
-      background: #0068ff;
+      background: #14213d;
       color: #fff;
       text-decoration: none;
-      padding: 13px 20px;
+      padding: 13px 18px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14.5px;
     }
     .btn-call {
       text-align: center;
-      background: #16a34a;
+      background: #e87a90;
       color: #fff;
       text-decoration: none;
-      padding: 13px 20px;
+      padding: 13px 18px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14.5px;
+    }
+    .modal-qr {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fdf8fa;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid #f0d6df;
+    }
+    .modal-qr img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+    .modal-qr span {
+      font-size: 12px;
+      color: #4a4044;
+      font-weight: 600;
+      max-width: 90px;
+      line-height: 1.3;
     }
 
     footer {
       text-align: center;
-      margin-top: 36px;
-      color: #64748b;
+      margin-top: 28px;
+      color: #7a6d72;
       font-size: 13.5px;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
+    <!-- Banner pastel hồng - kem theo mẫu của bạn -->
+    <div class="hero-banner">
+      <span class="sparkle" style="top: 22px; left: 13%;">&#10022;</span>
+      <span class="sparkle" style="top: 16px; right: 17%;">&#10022;</span>
+      <span class="sparkle" style="bottom: 26px; right: 13%;">&#10022;</span>
+
+      <!-- Minh họa túi xách bên trái -->
+      <svg class="bag-deco bag-left" viewBox="0 0 120 120" fill="none" stroke="#4a3f43" stroke-width="2">
+        <path d="M35 48 C35 18, 85 18, 85 48" />
+        <path d="M22 52 C14 78, 18 102, 34 106 L86 106 C102 102, 106 78, 98 52 Z" />
+        <rect x="52" y="54" width="16" height="26" rx="8" />
+        <line x1="50" y1="68" x2="70" y2="68" />
+      </svg>
+
+      <!-- Minh họa túi xách bên phải -->
+      <svg class="bag-deco bag-right" viewBox="0 0 120 120" fill="none" stroke="#4a3f43" stroke-width="2">
+        <path d="M38 45 C42 15, 88 15, 92 48" />
+        <path d="M25 48 L95 54 C102 82, 96 102, 80 104 L32 98 C18 94, 18 72, 25 48 Z" />
+        <path d="M25 48 Q60 66 95 54" />
+        <rect x="55" y="62" width="12" height="18" rx="6" />
+      </svg>
+
       <h1>Di bán túi xách</h1>
       <p class="tagline">Túi xách, ví mini &amp; phụ kiện phong cách Hàn Quốc - Y2K</p>
-      <div class="contact-bar">
-        <a class="contact-pill" href="https://zalo.me/0343031397" target="_blank">Zalo: 0343031397</a>
-        <a class="contact-pill" href="tel:0343031397">SĐT: 0343031397</a>
-        <a class="contact-pill" href="mailto:vynguyen432488@gmail.com">vynguyen432488@gmail.com</a>
+
+      <div class="contact-pills">
+        <a class="pill-btn" href="https://zalo.me/0343031397" target="_blank">&#128172; Zalo: 0343031397</a>
+        <a class="pill-btn" href="tel:0343031397">&#128222; SĐT: 0343031397</a>
+        <a class="pill-btn" href="mailto:vynguyen432488@gmail.com">&#9993; vynguyen432488@gmail.com</a>
       </div>
-    </header>
+    </div>
+
+    <div class="section-heading">
+      <h2>Danh Mục Sản Phẩm</h2>
+      <p>Bấm vào từng sản phẩm để xem đầy đủ thông tin chi tiết &amp; quét mã QR đặt hàng</p>
+    </div>
 
     <div class="grid" id="productGrid"></div>
+
+    <!-- Khu vực mã QR Zalo ở cuối trang (tải file qr-zalo.png lên cùng thư mục) -->
+    <div class="qr-section" id="qrSection">
+      <div class="qr-card">
+        <img src="qr-zalo.png" alt="Mã QR Zalo 0343031397" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://zalo.me/0343031397'" />
+        <span>Zalo: 0343031397</span>
+      </div>
+      <div class="qr-text">
+        <h3>Quét mã QR để nhắn Zalo đặt hàng</h3>
+        <p>Mở ứng dụng <strong>Zalo</strong> trên điện thoại và quét mã QR bên cạnh để nhắn tin trực tiếp với <strong>Di bán túi xách</strong>, xem ảnh thật sản phẩm và chốt đơn nhanh chóng.</p>
+        <a class="pill-btn" href="https://zalo.me/0343031397" target="_blank">Hoặc bấm mở Zalo ngay &rarr;</a>
+      </div>
+    </div>
 
     <footer>
       <strong>Di bán túi xách</strong> &bull; SĐT/Zalo: 0343031397 &bull; Email: vynguyen432488@gmail.com
@@ -293,9 +475,15 @@
           <ul id="modalCare"></ul>
         </div>
 
-        <div class="action-row">
-          <a class="btn-zalo" id="modalZalo" href="#" target="_blank">Nhắn Zalo đặt hàng ngay</a>
-          <a class="btn-call" href="tel:0343031397">Gọi trực tiếp</a>
+        <div class="modal-bottom">
+          <div class="modal-actions">
+            <a class="btn-zalo" id="modalZalo" href="#" target="_blank">Nhắn Zalo đặt hàng</a>
+            <a class="btn-call" href="tel:0343031397">Gọi ngay</a>
+          </div>
+          <div class="modal-qr">
+            <img src="qr-zalo.png" alt="QR Zalo" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://zalo.me/0343031397'" />
+            <span>Quét QR kết nối Zalo</span>
+          </div>
         </div>
       </div>
     </div>
